@@ -1,26 +1,25 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Tokens بتاعة الألوان (Light) */
+@theme {
+  --color-background: #ffffff;
+  --color-text:       #111827;
+  --color-primary:    #111111;
+  --color-secondary:  #fbbf24;
+  --color-foreground: #f3f4f6; /* لو حابب تستعمله كـ card bg */
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Override في الدارك مود */
+.dark {
+  --color-background: #111827;
+  --color-text:       #e5e7eb;
+  --color-primary:    #3b82f6;
+  --color-secondary:  #facc15;
+  --color-foreground: #1f2937;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* (اختياري) ستايل عام يساعدك تلاحظ التغيير فورًا */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--color-text);
+  transition: background-color .2s, color .2s;
 }
